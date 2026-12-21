@@ -42,7 +42,9 @@ thin-front-end philosophy and the validator gate.
   naming invariant, the three-way `version` agreement (see `marketplace.md`), and the
   agent-`name` lint that `--strict` misses.
 - Do not add a test framework. There is no runtime code to unit-test — validation *is*
-  the test. Do not couple CI to the live MCP server either.
+  the test. The one place CI reads the live MCP server is
+  `scripts/check-tool-routing.mjs`, which compares its public tool list with the
+  routing table in `skills/yes2sdk-diagnose/references/tool-routing.md`; add no other.
 - Keep it dependency-free — Node stdlib only (`node:fs`, `node:path`, `node:url`). No
   third-party deps, ever. Errors accumulate into `errors[]` then `process.exit(1)`; no
   throw-on-first (there is no build step to catch a later error).

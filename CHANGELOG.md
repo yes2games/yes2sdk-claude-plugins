@@ -6,6 +6,19 @@ All notable changes to this plugin. Format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-22
+
+### Fixed
+
+- The `yes2sdk-diagnose` tool routing now lists every tool on the MCP server, including
+  the dashboard tools, and no longer states a tool count.
+- The routing notes now say Jest has its own `J-` rules.
+
+### Added
+
+- `scripts/check-tool-routing.mjs`, run in CI, fails when the routing table and the
+  server's tool list differ.
+
 ### Changed
 
 - `metadata.mcpServer` now records MCP server `0.4.0` (`>=0.4.0 <1.0.0`), the first npm
@@ -195,6 +208,7 @@ The initial surface: the two manifests, `.mcp.json` registering the hosted MCP s
 `scripts/validate-plugin.mjs`. Shipped from `main` without a git tag, so no `v0.1.0`
 exists and none is created retroactively.
 
+[0.6.1]: https://github.com/yes2games/yes2sdk-claude-plugins/releases/tag/v0.6.1
 [0.4.0]: https://github.com/yes2games/yes2sdk-claude-plugins/releases/tag/v0.4.0
 [0.3.0]: https://github.com/yes2games/yes2sdk-claude-plugins/releases/tag/v0.3.0
 [0.2.0]: https://github.com/yes2games/yes2sdk-claude-plugins/releases/tag/v0.2.0

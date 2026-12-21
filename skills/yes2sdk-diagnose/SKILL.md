@@ -54,7 +54,7 @@ real SDK at upload.
 
 ## Reference
 
-`references/tool-routing.md` — all 11 `yes2sdk` MCP tools: which question each
+`references/tool-routing.md` — every `yes2sdk` MCP tool: which question each
 answers, its preconditions, and the failure modes observed in practice. Read it
 when a tool returns nothing useful or rejects its arguments.
 
