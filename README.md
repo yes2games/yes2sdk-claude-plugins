@@ -88,7 +88,7 @@ You type these.
 | `/verify-yandex [buildPath]` | Yandex Games compliance + static checks. |
 | `/verify-gamedistribution [buildPath]` | GameDistribution compliance + static checks. |
 | `/verify-youtube [buildPath]` | YouTube Playables compliance + static checks (strictest). |
-| `/verify-jest [buildPath]` | Jest universal checks, plus Jest's manual launch checklist listed as not yet checked. |
+| `/verify-jest [buildPath]` | Jest compliance + static checks (the `J-` rules need an Inspector event log), plus Jest's manual launch checklist listed as not yet checked. |
 | `/yes2sdk-docs <query>` | Search the Yes2SDK docs. |
 | `/upload [buildPath]` | Build (JS/TS), zip and upload a build to the Yes2 dashboard, then return its Inspector link. Offers to sign you in if you aren't (see above). |
 
@@ -147,7 +147,7 @@ All 21 `yes2sdk` MCP tools are reachable:
 | `search_docs` | `/yes2sdk-docs` |
 | `get_platform_requirements` | `yes2sdk-platform-rules`, `yes2sdk-verify`, `/verify-jest`, `/verify-all`, `yes2sdk-compliance-sweep` |
 | `validate_integration` | all `/verify-*`, `/integrate-all`, `yes2sdk-verify`, `yes2sdk-platform-rules`, `yes2sdk-compliance-sweep` |
-| `get_compliance_rule` | `yes2sdk-diagnose`, `yes2sdk-compliance-sweep` |
+| `get_compliance_rule` | `yes2sdk-diagnose`, `yes2sdk-verify`, `yes2sdk-compliance-sweep` |
 | `troubleshoot` | `yes2sdk-diagnose` |
 | `get_platform_capabilities` | `yes2sdk-diagnose` |
 | `list_sdk_modules` | `yes2sdk-diagnose` |

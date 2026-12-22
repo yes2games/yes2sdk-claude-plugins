@@ -7,6 +7,7 @@ allowed-tools:
   - Bash(npm run build:*)
   - mcp__yes2sdk__validate_integration
   - mcp__yes2sdk__get_platform_requirements
+  - mcp__yes2sdk__get_compliance_rule
 ---
 
 # Verifying a Yes2SDK build against a platform
@@ -38,15 +39,20 @@ procedure here, not in the commands.
    exist only in the event log and cannot be derived from files. With only one of
    the two, state plainly which checks did not run.
 4. Call `yes2sdk:validate_integration` once per platform being verified.
-5. Report blocking FAILs first, then WARNs, each with the fix hint carried on the
+5. When a finding is a FAIL and its hint does not make the fix clear, look the rule
+   up with `yes2sdk:get_compliance_rule`, using the finding's rule id, before you
+   report it.
+6. Report blocking FAILs first, then WARNs, each with the fix hint carried on the
    finding. For a multi-platform run, lead with one summary table —
    `platform | blocking-FAIL count | WARN count` — then list the FAILs underneath,
    grouped by platform.
-6. Some platforms are graded partly by hand. For Jest, `yes2sdk:validate_integration`
-   runs only the universal rules, and the platform's own requirements are a manual
-   launch checklist. Call `yes2sdk:get_platform_requirements` for that platform and
-   list each manual item as not checked. A clean automated run there is never a pass.
-7. Never soften or reinterpret a FAIL. The rule set is the platform's, not this
+7. Some platforms are graded partly by hand. For Jest, `yes2sdk:validate_integration`
+   runs Jest's own `J-` rules alongside the universal ones, but only from an event log
+   passed as `eventLogJson`. Without one, report the `J-` rules as not run. The rest of
+   Jest's launch checklist is manual: call `yes2sdk:get_platform_requirements` for that
+   platform and list each `[manual]` item as not checked. A clean automated run there
+   is never a pass.
+8. Never soften or reinterpret a FAIL. The rule set is the platform's, not this
    plugin's; if a finding looks wrong, report it as returned and say so.
 
 ## What each platform usually rejects on
