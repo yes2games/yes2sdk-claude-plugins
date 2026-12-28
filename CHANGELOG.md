@@ -6,6 +6,13 @@ All notable changes to this plugin. Format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The sign-in steps in the `yes2sdk-upload` skill and the README now match the server:
+  `sign_in` opens no browser, the user runs `/mcp` and chooses **Authenticate**, the
+  server's tools pause until that finishes, and a missing permission needs **Clear
+  authentication** first.
+
 ## [0.6.1] - 2026-12-22
 
 ### Fixed

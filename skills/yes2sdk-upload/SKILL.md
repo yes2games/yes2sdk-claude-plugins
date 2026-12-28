@@ -33,11 +33,11 @@ final report.
 The plugin wraps the `yes2sdk` MCP, which does the real work. The dashboard tools
 act as the user, in one of two ways:
 
-- **Sign-in (the default, opt-in).** Calling `yes2sdk:sign_in` opens the dashboard's
-  approval page in the user's browser (or they run `/mcp` → `yes2sdk` →
-  **Authenticate**), and Claude Code then sends the resulting token itself. Until
-  then the dashboard tools just reply that the user is not signed in; the docs and
-  validation tools never need sign-in.
+- **Sign-in (the default, opt-in).** Calling `yes2sdk:sign_in` opens no browser by
+  itself. The user then runs `/mcp`, picks `yes2sdk` and chooses **Authenticate**,
+  which opens the dashboard's approval page in their browser, and Claude Code sends
+  the resulting token itself. Until then the dashboard tools just reply that the user
+  is not signed in; the docs and validation tools never need sign-in.
 - **An API key (optional, for CI and headless use).** If `YES2_API_KEY` is set, this
   plugin's `.mcp.json` sends it as `X-Yes2-Api-Key: ${YES2_API_KEY:-}`; unset, the
   header goes out empty, which the server treats as no key.
@@ -62,18 +62,23 @@ user's machine straight to storage.
 
 1. **Check the sign-in.** Call `yes2sdk:list_games`.
    - **Not signed in.** If it replies that the user is not signed in to Yes2, call
-     `yes2sdk:sign_in`. Claude Code opens the approval page in the user's browser;
-     tell them to approve there (it shows the account the app will act as: their
-     studio, or their personal games on a preview account), wait for them, then call
-     `yes2sdk:list_games` again. If no browser opens, they can run `/mcp`, pick
-     `yes2sdk` and choose **Authenticate**. Only the dashboard tools need this; the
-     docs and validation tools keep working.
+     `yes2sdk:sign_in`. It opens no browser by itself, so tell the user at once to run
+     `/mcp`, pick `yes2sdk` and choose **Authenticate**, and to approve on the
+     dashboard page that opens (it shows the account the app will act as: their
+     studio, or their personal games on a preview account). Wait for them to say it is
+     done, then call `yes2sdk:list_games` again. Only the dashboard tools need
+     sign-in, but after `yes2sdk:sign_in` Claude Code pauses all of this server's
+     tools, docs and validation included, until **Authenticate** finishes. If they
+     decide not to sign in, **Disable** and then **Enable** on the server in `/mcp`
+     goes back to anonymous use.
    - **`INVALID_API_KEY` or a sign-in that stopped working.** If they use a key, it
      was revoked or mistyped: create a new one. If they signed in, the connection was
-     revoked or expired, or their seat changed: call `yes2sdk:sign_in` again.
+     revoked or expired, or their seat changed: call `yes2sdk:sign_in` again and give
+     them the same `/mcp` steps.
    - **`INSUFFICIENT_SCOPE`.** The credential lacks a permission this procedure
-     needs. Call `yes2sdk:sign_in` so they can sign in again and approve every
-     permission, or ask them to use a key with all scopes.
+     needs. `yes2sdk:sign_in` only reports an account that is already signed in, so ask
+     them to run `/mcp`, pick `yes2sdk` and choose **Clear authentication**, then sign
+     in again as above and approve every permission, or to use a key with all scopes.
    - **No browser (CI, a remote shell).** Offer the key instead: a personal key under
      avatar, **Settings → Personal API keys** (or a team key from the **Team** page),
      added as `export YES2_API_KEY=y2g_…` to their shell profile (`~/.zshrc`,

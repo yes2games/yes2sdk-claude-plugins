@@ -33,8 +33,11 @@ not signed in. To upload builds to the Yes2 dashboard with `/upload`, or to edit
 there, sign in once with your dashboard account:
 
 1. Say **"sign in to Yes2"** (or let `/upload` do it when it finds you're not signed in).
-   Claude calls the `sign_in` tool and your browser opens the dashboard; log in if
-   needed. You can also run `/mcp`, pick `yes2sdk` and choose **Authenticate**.
+   Claude calls the `sign_in` tool, which opens no browser by itself. Run `/mcp`, pick
+   `yes2sdk` and choose **Authenticate**; your browser opens the dashboard; log in if
+   needed. Until Authenticate finishes, Claude Code pauses all of the server's tools,
+   docs included. To go back without signing in, choose **Disable** and then **Enable**
+   on the server in `/mcp`.
 2. The approval page shows which app is asking, the account it will act as (your
    studio and role, or your personal games on a preview account) and what it may do:
    see your games and builds, create and edit games, upload builds. It cannot publish,
