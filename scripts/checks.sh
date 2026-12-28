@@ -9,7 +9,7 @@ step() {
   shift
   "$@" >"$log" 2>&1 </dev/null || rc=$?
   if [ "$rc" -eq 0 ]; then
-    grep -i '^warning' "$log" || true
+    grep '^Warning: ' "$log" || true
     echo "ok    $((SECONDS - began))s  $name"
     return 0
   fi
