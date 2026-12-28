@@ -3,4 +3,4 @@ paths:
   - ".claude-plugin/**"
   - ".mcp.json"
 ---
-@../../.agents/context/marketplace.md
+Read `.agents/context/marketplace.md` before you change these files.

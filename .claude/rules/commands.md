@@ -4,4 +4,4 @@ paths:
   - "skills/**/*.md"
   - "agents/**/*.md"
 ---
-@../../.agents/context/authoring.md
+Read `.agents/context/authoring.md` before you change these files.
