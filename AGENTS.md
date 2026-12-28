@@ -7,9 +7,33 @@ prompt-markdown (`commands/*.md`), five skills (`skills/*/SKILL.md`), one agent
 `package.json` carries metadata and the `validate` script only — no dependencies, no
 build, no bundler, no `node_modules`.
 
-Concern split: command/skill authoring lives in `commands.md`; manifest, `.mcp.json`,
-versioning, and install mechanics live in `marketplace.md`. This file owns the
-thin-front-end philosophy and the validator gate.
+Concern split: this file owns the thin-front-end philosophy and the validator gate. Read
+the topic file before you touch its subject:
+
+- [.agents/context/authoring.md](.agents/context/authoring.md), before you edit
+  `commands/`, `skills/` or `agents/`: file shape and frontmatter, tool naming, the
+  dashboard tools and their credentials, disk path or inline content, SDK naming, no rules
+  or limits in these files, one procedure per file, the verify commands, agents, and what
+  to run after editing.
+- [.agents/context/marketplace.md](.agents/context/marketplace.md), before you edit
+  `.claude-plugin/` or `.mcp.json`, or bump the version: the manifests, the naming
+  invariant, the hosted server registration and its sign-in and key header, the three
+  version files and the tag, and the install path.
+
+## Check before you push
+
+`bash scripts/checks.sh` runs what CI runs: the validator, the tool routing check and both
+`claude plugin validate` forms. It downloads the pinned CLI through `npx`.
+
+## Merging is publishing
+
+The marketplace installs from `main`, so what merges there is what a new install gets.
+
+## House rules
+
+- Add no code comments. Keep the ones that are there.
+- No AI attribution in commits, pull requests or issues.
+- Never commit, print or log a secret, token or key.
 
 ## Thin front-end — the cardinal rule
 
@@ -28,7 +52,7 @@ thin-front-end philosophy and the validator gate.
 
 - This plus `claude plugin validate` is the entire test/lint/build surface. Run
   `node scripts/validate-plugin.mjs` (exit 0 pass / 1 fail); `.github/workflows/ci.yml`
-  runs it on push/PR (Node 20) alongside **both** `claude plugin validate` forms with
+  runs it on push/PR alongside **both** `claude plugin validate` forms with
   `--strict`. The CLI is pinned there deliberately: unpinned, an upstream release can
   redden the job with no repo change.
 - It is a STRUCTURE gate, not a semantic one: hand-parses frontmatter with a regex and
@@ -39,7 +63,7 @@ thin-front-end philosophy and the validator gate.
   `claude plugin validate`, which CI runs; duplicating them was the one real overlap and it
   was removed. `commands/` is only checked for existing and holding at least one `.md`. It
   also enforces the manifest
-  naming invariant, the three-way `version` agreement (see `marketplace.md`), and the
+  naming invariant, the three-way `version` agreement (see `.agents/context/marketplace.md`), and the
   agent-`name` lint that `--strict` misses.
 - Do not add a test framework. There is no runtime code to unit-test — validation *is*
   the test. CI may read the MCP server's public tool list

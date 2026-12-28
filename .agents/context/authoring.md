@@ -40,9 +40,9 @@ the result.
   `finalize_upload`, `get_build_status`. Dashboard edit (offered by `yes2sdk-upload`
   only on request): `update_game`, `set_game_image`, `finalize_image_upload`, `rename_build`. Adding a tool to the server means adding it to a
   skill AND that table.
-- **The dashboard tools act as the user**: signed in (opt-in: the `sign_in` tool opens
-  the browser approval, or `/mcp` → Authenticate) or with the optional API key
-  `.mcp.json` sends from `YES2_API_KEY` (see `marketplace.md`). Without either they
+- **The dashboard tools act as the user**: signed in (opt-in: the `sign_in` tool, which
+  opens no browser by itself, then `/mcp` → Authenticate) or with the optional API key
+  `.mcp.json` sends from `YES2_API_KEY` (see `.agents/context/marketplace.md`). Without either they
   reply that the user is not signed in (a normal tool result, never a 401), and the
   skill then calls `sign_in`, so the presence check is a call to `list_games`, never a look at the variable. No
   file here may print, echo or `grep` the key, put it in a command, or ask the user to
@@ -120,10 +120,8 @@ or a thin wrapper over a skill (as the `/verify-*` set is).
 ## After editing
 
 - Run `node scripts/validate-plugin.mjs`. It checks frontmatter-key presence only, not
-  validity — a passing run does not guarantee correct YAML values. A `PostToolUse` hook may
-  run it for you, but that hook lives in the gitignored `.claude/settings.local.json`, so a
-  fresh clone has none, and its body ends `2>/dev/null || true` — it can never report a
-  failure. Never treat it as the gate. `claude plugin validate` flags none of `argument-hint`, `allowed-tools`,
+  validity — a passing run does not guarantee correct YAML values. A hook on your machine that
+  runs it is not the gate: `bash scripts/checks.sh` is. `claude plugin validate` flags none of `argument-hint`, `allowed-tools`,
   `disable-model-invocation`, so those stay hand-verified under `claude --plugin-dir ./`.
 - Never put `: ` inside an unquoted `description`. It makes the whole frontmatter block
   fail to parse, and the file then loads with EVERY field silently dropped. The custom
