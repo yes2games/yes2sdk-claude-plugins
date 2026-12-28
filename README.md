@@ -250,9 +250,10 @@ Both `validate` invocations are needed. When `.claude-plugin/marketplace.json`
 exists, the directory form checks only that manifest — commands, skills and agents
 are reached solely through the plugin-manifest form.
 
-Authoring rules live in `.claude/rules/`: `plugin.md` (the thin-front-end rule and the
-validator gate), `commands.md` (command, skill and agent authoring), and
-`marketplace.md` (manifests, versioning, install path). They are tracked on purpose —
+Rules for contributors and coding agents live in `AGENTS.md` (the thin-front-end rule and
+the validator gate), `.agents/context/authoring.md` (command, skill and agent authoring) and
+`.agents/context/marketplace.md` (manifests, versioning, install path). The files in
+`.claude/rules/` only load them in Claude Code. They are tracked on purpose —
 they are the repo's conventions, not anyone's personal notes, and the alternative was
 every contributor rediscovering them. A `CLAUDE.local.md` at the root is gitignored and
 stays personal.
